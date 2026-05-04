@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0e1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Figuritas 2026">
+<title>Figuritas Mundial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0e1117;color:#fff;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input{font-family:inherit;outline:none}
+#app{max-width:480px;margin:0 auto;min-height:100vh}
+.scr{display:none;flex-direction:column;min-height:100vh}
+.scr.on{display:flex}
+#s-auth{align-items:center;justify-content:center;padding:40px 24px;background:#0e1117}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:52px;color:#f7c948;letter-spacing:3px;text-align:center;line-height:1;margin-bottom:8px}
+.logo-sub{color:#8ab4d4;font-size:13px;text-align:center;margin-bottom:40px}
+.card{background:#1a2340;border-radius:16px;padding:24px;width:100%;border:1px solid rgba(255,255,255,0.1)}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tab{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#aaa;font-size:13px;font-weight:700}
+.tab.on{background:#f7c948;color:#111;border-color:#f7c948}
+.field{margin-bottom:14px}
+.lbl{display:block;font-size:12px;color:#8ab4d4;margin-bottom:5px;font-weight:600}
+.inp{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;font-size:15px}
+.inp:focus{border-color:#f7c948}
+.btn-gold{width:100%;padding:14px;border-radius:10px;background:#f7c948;color:#111;font-size:15px;font-weight:800;margin-top:6px}
+.btn-gold:active{opacity:.8}
+.msg{font-size:12px;text-align:center;margin-top:12px;min-height:18px;color:#e63946}
+.msg.ok{color:#4ade80}
+.connecting{font-size:12px;color:#8ab4d4;text-align:center;margin-top:8px}
+#s-load{align-items:center;justify-content:center;background:#0e1117}
+.load-inner{text-align:center}
+.load-icon{font-size:52px;margin-bottom:16px}
+.load-txt{color:#8ab4d4;font-size:14px}
+.hdr{background:linear-gradient(160deg,#1a2340,#0e1117);padding:20px 16px 14px;border-bottom:2px solid #f7c948;flex-shrink:0}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-start}
+.h-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f7c948;letter-spacing:2px;line-height:1}
+.h-sub{font-size:11px;color:#8ab4d4;margin-top:3px}
+.h-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.h-pct{font-family:'Bebas Neue',sans-serif;font-size:40px;color:#f7c948;line-height:1}
+.btn-out{font-size:11px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;color:#8ab4d4;padding:4px 10px;font-weight:700}
+.prog{background:rgba(255,255,255,0.1);border-radius:6px;overflow:hidden;height:8px;margin-top:10px}
+.pf{height:100%;background:linear-gradient(90deg,#f7c948,#f09000);border-radius:6px;transition:width .4s;width:0%}
+.chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chip{font-size:11px;background:rgba(255,255,255,0.07);border-radius:20px;padding:3px 10px;color:#8ab4d4}
+.s-wrap{padding:12px 16px 0}
+.s-inp{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:#fff;font-size:14px}
+.s-inp::placeholder{color:#445}
+.sec{padding:12px 16px 28px;flex:1;overflow-y:auto}
+.sec-lbl{font-size:11px;font-weight:700;color:#445;letter-spacing:1.5px;margin-bottom:10px;text-transform:uppercase}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.g-card{background:#161b28;border:none;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#fff;transition:transform .12s}
+.g-card:active{transform:scale(.95)}
+.g-letter{font-family:'Bebas Neue',sans-serif;font-size:24px}
+.g-flags{font-size:13px;display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.g-cnt{font-size:11px;color:#888}
+.p-sm{background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;height:5px;width:100%}
+.pf-sm{height:100%;border-radius:4px;transition:width .4s;width:0%}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-card{background:#161b28;border:none;border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;transition:transform .12s}
+.sp-card:active{transform:scale(.95)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px;flex-shrink:0}
+.bar-back{background:transparent;color:rgba(255,255,255,.9);font-size:26px;font-weight:900;padding:0 4px 0 0;line-height:1}
+.bar-flag{font-size:28px}
+.bar-info{flex:1}
+.bar-name{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:1px}
+.bar-sub{font-size:11px;opacity:.75;margin-top:1px}
+.bar-btn{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;color:#fff;font-size:11px;padding:5px 11px;font-weight:700}
+.f-row{display:flex;gap:8px;padding:10px 16px;flex-shrink:0;flex-wrap:wrap}
+.f-btn{padding:5px 13px;border-radius:20px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#aaa;font-size:12px;font-weight:600;transition:all .15s}
+.st-sec{padding:6px 16px 24px;flex:1;overflow-y:auto}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st-card{border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);transition:all .12s}
+.st-card.have{background:rgba(74,222,128,0.08)}
+.st-code{font-size:12px;font-weight:800;color:#777}
+.st-lbl{font-size:9px;color:#aaa;text-align:center;line-height:1.3}
+.st-chk{font-size:18px;font-weight:900;color:#444}
+.t-list{padding:14px 16px;overflow-y:auto;flex:1}
+.t-row{width:100%;background:#161b28;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:12px;color:#fff;transition:opacity .12s}
+.t-row:active{opacity:.7}
+.t-flag{font-size:28px;flex-shrink:0}
+.t-info{flex:1}
+.t-name{font-size:14px;font-weight:700;text-align:left}
+.t-pr{display:flex;align-items:center;gap:8px;margin-top:5px}
+.t-cnt{color:#f7c948;font-size:12px;font-weight:700;flex-shrink:0}
+.done{background:#4ade80;color:#0a1628;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.chev{color:#555;font-size:18px;flex-shrink:0}
+.saving{position:fixed;bottom:16px;right:16px;background:#1a2340;border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 14px;font-size:12px;color:#8ab4d4;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50}
+.saving.on{opacity:1}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;z-index:100;padding:20px}
+.ov.on{display:flex}
+.dlg{background:#1a2340;border-radius:16px;padding:24px;width:100%;max-width:320px;border:1px solid rgba(255,255,255,0.15);text-align:center}
+.dlg h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.dlg p{font-size:13px;color:#8ab4d4;margin-bottom:20px;line-height:1.5}
+.dlg-btns{display:flex;gap:10px}
+.dlg-btn{flex:1;padding:11px;border-radius:10px;font-size:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- AUTH - visible desde el inicio -->
+<div class="scr on" id="s-auth">
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;background:#0e1117">
+    <div class="logo">⚽ MUNDIAL<br>2026</div>
+    <div class="logo-sub">Tracker de Figuritas Panini</div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab on" id="tab-in" onclick="setTab('in')">Ingresar</button>
+        <button class="tab" id="tab-reg" onclick="setTab('reg')">Registrarse</button>
+      </div>
+      <div class="field"><label class="lbl">Email</label><input class="inp" type="email" id="a-email" placeholder="tu@email.com"></div>
+      <div class="field"><label class="lbl">Contraseña</label><input class="inp" type="password" id="a-pass" placeholder="••••••••"></div>
+      <button class="btn-gold" id="a-btn" onclick="doAuth()">Ingresar</button>
+      <div class="msg" id="a-msg"></div>
+      <div class="connecting" id="conn-status">Conectando...</div>
+    </div>
+  </div>
+</div>
+
+<div class="scr" id="s-load">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center">
+    <div class="load-inner"><div class="load-icon">⚽</div><div class="load-txt">Cargando tu álbum...</div></div>
+  </div>
+</div>
+
+<div class="scr" id="s-home">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><div class="h-title">⚽ MUNDIAL 2026</div><div class="h-sub" id="h-email">Tracker Panini</div></div>
+      <div class="h-right"><div class="h-pct" id="h-pct">0%</div><button class="btn-out" onclick="openLogout()">🚪 Salir</button></div>
+    </div>
+    <div class="prog"><div class="pf" id="h-pf"></div></div>
+    <div class="chips">
+      <span class="chip" id="c-have">✅ 0 tengo</span>
+      <span class="chip" id="c-need">❌ 993 faltan</span>
+      <span class="chip">📋 993 total</span>
+    </div>
+  </div>
+  <div class="s-wrap"><input class="s-inp" type="search" placeholder="🔍 Buscar selección..." oninput="doSearch(this.value)"></div>
+  <div style="flex:1;overflow-y:auto">
+    <div id="s-res" style="display:none;padding:8px 16px"></div>
+    <div class="sec" id="s-main">
+      <div class="sec-lbl">GRUPOS</div>
+      <div class="g-grid" id="g-grid"></div>
+      <div class="sec-lbl" style="margin-top:16px">ESPECIALES</div>
+      <div class="sp-grid">
+        <button class="sp-card" style="border-top:4px solid #d4a000" onclick="openSpecial('FWC')">
+          <span style="font-size:26px">⭐</span>
+          <span style="font-size:13px;font-weight:800;color:#d4a000">FWC 1–19</span>
+          <div class="p-sm"><div class="pf-sm" id="fwc-pf" style="background:#d4a000"></div></div>
+          <span class="g-cnt" id="fwc-ct">0/19</span>
+        </button>
+        <button class="sp-card" style="border-top:4px solid #e63946" onclick="openSpecial('CC')">
+          <span style="font-size:26px">🥤</span>
+          <span style="font-size:13px;font-weight:800;color:#e63946">CC 1–14</span>
+          <div class="p-sm"><div class="pf-sm" id="cc-pf" style="background:#e63946"></div></div>
+          <span class="g-cnt" id="cc-ct">0/14</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scr" id="s-group">
+  <div class="bar" id="g-bar"><button class="bar-back" onclick="go('home')">←</button><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px" id="g-title">GRUPO A</span></div>
+  <div class="t-list" id="g-list"></div>
+</div>
+
+<div class="scr" id="s-team">
+  <div class="bar" id="t-bar">
+    <button class="bar-back" onclick="go('group')">←</button>
+    <span class="bar-flag" id="t-flag">🏳️</span>
+    <div class="bar-info"><div class="bar-name" id="t-name">Equipo</div><div class="bar-sub" id="t-sub">0/20</div></div>
+    <button class="bar-btn" id="t-all" onclick="toggleAllTeam()">✓ Todo</button>
+  </div>
+  <div class="prog" style="margin:0 16px;height:6px"><div class="pf" id="t-pf"></div></div>
+  <div class="f-row">
+    <button class="f-btn" id="tf-all" onclick="setTF('all')">Todas</button>
+    <button class="f-btn" id="tf-have" onclick="setTF('have')">✅ Tengo</button>
+    <button class="f-btn" id="tf-need" onclick="setTF('need')">❌ Faltan</button>
+  </div>
+  <div class="st-sec"><div class="st-grid" id="t-grid"></div></div>
+</div>
+
+<div class="scr" id="s-special">
+  <div class="bar" id="sp-bar">
+    <button class="bar-back" onclick="go('home')">←</button>
+    <span class="bar-flag" id="sp-icon">⭐</span>
+    <div class="bar-info"><div class="bar-name" id="sp-name">FWC</div><div class="bar-sub" id="sp-sub">0/19</div></div>
+    <button class="bar-btn" id="sp-all" onclick="toggleAllSpecial()">✓ Todo</button>
+  </div>
+  <div class="prog" style="margin:0 16px;height:6px"><div class="pf" id="sp-pf"></div></div>
+  <div class="f-row">
+    <button class="f-btn" id="sf-all" onclick="setSF('all')">Todas</button>
+    <button class="f-btn" id="sf-have" onclick="setSF('have')">✅ Tengo</button>
+    <button class="f-btn" id="sf-need" onclick="setSF('need')">❌ Faltan</button>
+  </div>
+  <div class="st-sec"><div class="st-grid" id="sp-grid"></div></div>
+</div>
+
+<div class="saving" id="saving">💾 Guardando...</div>
+<div class="ov" id="logout-ov">
+  <div class="dlg">
+    <h3>¿Cerrar sesión?</h3>
+    <p>Tu progreso queda guardado en la nube.</p>
+    <div class="dlg-btns">
+      <button class="dlg-btn" style="background:rgba(255,255,255,0.1);color:#fff" onclick="closeLogout()">Cancelar</button>
+      <button class="dlg-btn" style="background:#e63946;color:#fff" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const TEAMS=[
+  {id:"MEX",name:"Mexico",g:"A",f:"🇲🇽"},{id:"RSA",name:"South Africa",g:"A",f:"🇿🇦"},
+  {id:"KOR",name:"Korea Republic",g:"A",f:"🇰🇷"},{id:"CZE",name:"Czechia",g:"A",f:"🇨🇿"},
+  {id:"CAN",name:"Canada",g:"B",f:"🇨🇦"},{id:"BIH",name:"Bosnia-Herzegovina",g:"B",f:"🇧🇦"},
+  {id:"QAT",name:"Qatar",g:"B",f:"🇶🇦"},{id:"SUI",name:"Switzerland",g:"B",f:"🇨🇭"},
+  {id:"BRA",name:"Brazil",g:"C",f:"🇧🇷"},{id:"MAR",name:"Morocco",g:"C",f:"🇲🇦"},
+  {id:"HAI",name:"Haiti",g:"C",f:"🇭🇹"},{id:"SCO",name:"Scotland",g:"C",f:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"},
+  {id:"USA",name:"USA",g:"D",f:"🇺🇸"},{id:"PAR",name:"Paraguay",g:"D",f:"🇵🇾"},
+  {id:"AUS",name:"Australia",g:"D",f:"🇦🇺"},{id:"TUR",name:"Türkiye",g:"D",f:"🇹🇷"},
+  {id:"GER",name:"Germany",g:"E",f:"🇩🇪"},{id:"CUW",name:"Curaçao",g:"E",f:"🇨🇼"},
+  {id:"CIV",name:"Côte d'Ivoire",g:"E",f:"🇨🇮"},{id:"ECU",name:"Ecuador",g:"E",f:"🇪🇨"},
+  {id:"NED",name:"Netherlands",g:"F",f:"🇳🇱"},{id:"JPN",name:"Japan",g:"F",f:"🇯🇵"},
+  {id:"SWE",name:"Sweden",g:"F",f:"🇸🇪"},{id:"TUN",name:"Tunisia",g:"F",f:"🇹🇳"},
+  {id:"BEL",name:"Belgium",g:"G",f:"🇧🇪"},{id:"EGY",name:"Egypt",g:"G",f:"🇪🇬"},
+  {id:"IRN",name:"IR Iran",g:"G",f:"🇮🇷"},{id:"NZL",name:"New Zealand",g:"G",f:"🇳🇿"},
+  {id:"ESP",name:"Spain",g:"H",f:"🇪🇸"},{id:"CPV",name:"Cabo Verde",g:"H",f:"🇨🇻"},
+  {id:"KSA",name:"Saudi Arabia",g:"H",f:"🇸🇦"},{id:"URU",name:"Uruguay",g:"H",f:"🇺🇾"},
+  {id:"FRA",name:"France",g:"I",f:"🇫🇷"},{id:"SEN",name:"Senegal",g:"I",f:"🇸🇳"},
+  {id:"IRQ",name:"Iraq",g:"I",f:"🇮🇶"},{id:"NOR",name:"Norway",g:"I",f:"🇳🇴"},
+  {id:"ARG",name:"Argentina",g:"J",f:"🇦🇷"},{id:"ALG",name:"Algeria",g:"J",f:"🇩🇿"},
+  {id:"AUT",name:"Austria",g:"J",f:"🇦🇹"},{id:"JOR",name:"Jordan",g:"J",f:"🇯🇴"},
+  {id:"POR",name:"Portugal",g:"K",f:"🇵🇹"},{id:"COD",name:"Congo DR",g:"K",f:"🇨🇩"},
+  {id:"UZB",name:"Uzbekistan",g:"K",f:"🇺🇿"},{id:"COL",name:"Colombia",g:"K",f:"🇨🇴"},
+  {id:"ENG",name:"England",g:"L",f:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},{id:"CRO",name:"Croatia",g:"L",f:"🇭🇷"},
+  {id:"GHA",name:"Ghana",g:"L",f:"🇬🇭"},{id:"PAN",name:"Panama",g:"L",f:"🇵🇦"},
+];
+const TF=TEAMS.map(t=>({...t,stickers:Array.from({length:20},(_,i)=>({id:t.id+'-'+(i+1),code:t.id+' '+(i+1),label:i===0?'Escudo':i===12?'Foto grupal':'Jugador '+i}))}));
+const FWC=Array.from({length:19},(_,i)=>({id:'FWC-'+(i+1),code:'FWC '+(i+1),label:'FIFA World Cup '+(i+1)}));
+const CC=Array.from({length:14},(_,i)=>({id:'CC-'+(i+1),code:'CC '+(i+1),label:'Coca-Cola '+(i+1)}));
+const GS=['A','B','C','D','E','F','G','H','I','J','K','L'];
+const GC={A:'#1b7a4b',B:'#b5121b',C:'#c8960c',D:'#0a4fa8',E:'#c44b00',F:'#6b2fa0',G:'#0077b6',H:'#b03030',I:'#2e7d32',J:'#1a3a5c',K:'#5e35b1',L:'#7b0000'};
+const TOTAL=TF.reduce((a,t)=>a+t.stickers.length,0)+FWC.length+CC.length;
+
+const SB_URL='https://loezorckrfhrewnwsplw.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxvZXpvcmNrcmZocmV3bndzcGx3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5MDY0MzAsImV4cCI6MjA5MzQ4MjQzMH0.5jDs8UN7fTt0QdGNDG5yPAzQe3Iq2EwqPhZD77Ujcd8';
+
+let sb=null,owned=new Set(),user=null,cg=null,ct=null,csp=null,tf='all',sf='all',saveT=null,atab='in';
+
+// Cargar Supabase después de que la página ya se muestra
+window.addEventListener('load',function(){
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.onload=function(){
+    sb=window.supabase.createClient(SB_URL,SB_KEY);
+    document.getElementById('conn-status').textContent='✅ Listo';
+    document.getElementById('a-btn').disabled=false;
+    checkSession();
+  };
+  s.onerror=function(){
+    document.getElementById('conn-status').textContent='⚠️ Sin conexión - intentá de nuevo';
+  };
+  document.head.appendChild(s);
+  document.getElementById('a-btn').disabled=true;
+});
+
+async function checkSession(){
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    if(session){user=session.user;await loadDB();buildHome();go('home');}
+    else{document.getElementById('conn-status').textContent='';}
+    sb.auth.onAuthStateChange(async(ev,ses)=>{
+      if(ev==='SIGNED_IN'&&ses){user=ses.user;await loadDB();buildHome();go('home');}
+      else if(ev==='SIGNED_OUT'){owned=new Set();user=null;go('auth');}
+    });
+  }catch(e){document.getElementById('conn-status').textContent='';}
+}
+
+function setTab(v){
+  atab=v;
+  document.getElementById('tab-in').classList.toggle('on',v==='in');
+  document.getElementById('tab-reg').classList.toggle('on',v==='reg');
+  document.getElementById('a-btn').textContent=v==='in'?'Ingresar':'Registrarse';
+  document.getElementById('a-msg').textContent='';
+}
+
+async function doAuth(){
+  if(!sb){document.getElementById('a-msg').textContent='Esperá que cargue la conexión.';return;}
+  const email=document.getElementById('a-email').value.trim();
+  const pass=document.getElementById('a-pass').value;
+  const msg=document.getElementById('a-msg');
+  const btn=document.getElementById('a-btn');
+  if(!email||!pass){msg.textContent='Completá todos los campos.';return;}
+  btn.textContent='...';btn.disabled=true;
+  try{
+    let err;
+    if(atab==='in'){
+      const r=await sb.auth.signInWithPassword({email,password:pass});err=r.error;
+    }else{
+      const r=await sb.auth.signUp({email,password:pass});err=r.error;
+      if(!err){msg.className='msg ok';msg.textContent='¡Cuenta creada! Revisá tu email.';btn.textContent='Registrarse';btn.disabled=false;return;}
+    }
+    if(err){msg.className='msg';msg.textContent=err.message.includes('Invalid')||err.message.includes('credentials')?'Email o contraseña incorrectos.':err.message;}
+  }catch(e){msg.className='msg';msg.textContent='Error de conexión.';}
+  btn.textContent=atab==='in'?'Ingresar':'Registrarse';btn.disabled=false;
+}
+
+document.getElementById('a-email').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('a-pass').focus();});
+document.getElementById('a-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth();});
+
+async function loadDB(){
+  try{const {data}=await sb.from('progreso').select('figuritas').eq('user_id',user.id).single();owned=data?new Set(data.figuritas):new Set();}
+  catch(e){owned=new Set();}
+}
+function sched(){clearTimeout(saveT);showSave();saveT=setTimeout(saveDB,1500);}
+async function saveDB(){
+  if(!user||!sb)return;
+  try{await sb.from('progreso').upsert({user_id:user.id,figuritas:[...owned],updated_at:new Date().toISOString()},{onConflict:'user_id'});}
+  catch(e){}
+  hideSave();
+}
+function showSave(){document.getElementById('saving').classList.add('on');}
+function hideSave(){document.getElementById('saving').classList.remove('on');}
+
+function toggle(id){
+  owned.has(id)?owned.delete(id):owned.add(id);
+  sched();updateStats();
+  const c=document.querySelector('[data-id="'+id+'"]');
+  if(c)paintCard(c,owned.has(id));
+  refreshCurrent();
+}
+function toggleAllTeam(){
+  const team=TF.find(t=>t.id===ct),ids=team.stickers.map(s=>s.id),all=ids.every(id=>owned.has(id));
+  ids.forEach(id=>all?owned.delete(id):owned.add(id));
+  sched();updateStats();renderTeam();
+}
+function toggleAllSpecial(){
+  const list=csp==='FWC'?FWC:CC,ids=list.map(s=>s.id),all=ids.every(id=>owned.has(id));
+  ids.forEach(id=>all?owned.delete(id):owned.add(id));
+  sched();updateStats();renderSpecial();
+}
+function paintCard(c,have){
+  const col=c.dataset.color;
+  c.classList.toggle('have',have);
+  c.style.borderColor=have?col:'rgba(255,255,255,0.1)';
+  c.querySelector('.st-code').style.color=have?col:'#777';
+  c.querySelector('.st-chk').textContent=have?'✓':'+';
+  c.querySelector('.st-chk').style.color=have?col:'#444';
+}
+function go(s){document.querySelectorAll('.scr').forEach(x=>x.classList.remove('on'));document.getElementById('s-'+s).classList.add('on');}
+function buildHome(){
+  document.getElementById('h-email').textContent='🇦🇷 '+(user&&user.email?user.email.split('@')[0]:'');
+  renderGroups();updateStats();
+}
+function updateStats(){
+  const n=owned.size,pct=Math.round(n/TOTAL*100);
+  document.getElementById('h-pct').textContent=pct+'%';
+  document.getElementById('h-pf').style.width=pct+'%';
+  document.getElementById('c-have').textContent='✅ '+n+' tengo';
+  document.getElementById('c-need').textContent='❌ '+(TOTAL-n)+' faltan';
+  GS.forEach(g=>{
+    const st=TF.filter(t=>t.g===g).flatMap(t=>t.stickers);
+    const got=st.filter(s=>owned.has(s.id)).length,p=Math.round(got/st.length*100);
+    const pf=document.getElementById('gp-'+g),ct=document.getElementById('gc-'+g);
+    if(pf){pf.style.width=p+'%';pf.style.background=p===100?'#4ade80':GC[g];}
+    if(ct)ct.textContent=got+'/'+st.length;
+  });
+  const fw=FWC.filter(s=>owned.has(s.id)).length,cc=CC.filter(s=>owned.has(s.id)).length;
+  document.getElementById('fwc-pf').style.width=Math.round(fw/19*100)+'%';
+  document.getElementById('fwc-ct').textContent=fw+'/19';
+  document.getElementById('cc-pf').style.width=Math.round(cc/14*100)+'%';
+  document.getElementById('cc-ct').textContent=cc+'/14';
+}
+function renderGroups(){
+  document.getElementById('g-grid').innerHTML=GS.map(g=>{
+    const teams=TF.filter(t=>t.g===g),st=teams.flatMap(t=>t.stickers);
+    const got=st.filter(s=>owned.has(s.id)).length,p=Math.round(got/st.length*100);
+    return '<button class="g-card" style="border-top:4px solid '+GC[g]+'" onclick="openGroup(\''+g+'\')">'
+      +'<div class="g-letter" style="color:'+GC[g]+'">'+g+'</div>'
+      +'<div class="g-flags">'+teams.map(t=>'<span>'+t.f+'</span>').join('')+'</div>'
+      +'<div class="p-sm"><div class="pf-sm" id="gp-'+g+'" style="width:'+p+'%;background:'+(p===100?'#4ade80':GC[g])+'"></div></div>'
+      +'<div class="g-cnt" id="gc-'+g+'">'+got+'/'+st.length+'</div>'
+      +'</button>';
+  }).join('');
+}
+function refreshCurrent(){
+  const a=document.querySelector('.scr.on');if(!a)return;
+  if(a.id==='s-team')renderTeam();
+  else if(a.id==='s-special')renderSpecial();
+  else if(a.id==='s-group')openGroup(cg);
+}
+function doSearch(q){
+  const res=document.getElementById('s-res'),main=document.getElementById('s-main');
+  if(q.length<2){res.style.display='none';main.style.display='';return;}
+  res.style.display='';main.style.display='none';
+  const found=TF.filter(t=>t.name.toLowerCase().includes(q.toLowerCase())||t.id.toLowerCase().includes(q.toLowerCase()));
+  if(!found.length){res.innerHTML='<div style="color:#555;padding:8px;font-size:13px">Sin resultados</div>';return;}
+  res.innerHTML=found.map(team=>{
+    const got=team.stickers.filter(s=>owned.has(s.id)).length,p=Math.round(got/20*100);
+    return '<button class="t-row" onclick="openTeam(\''+team.id+'\',\''+team.g+'\')">'
+      +'<span class="t-flag">'+team.f+'</span>'
+      +'<div class="t-info"><div class="t-name">'+team.name+' <span style="color:#666;font-size:11px">G-'+team.g+'</span></div>'
+      +'<div class="t-pr"><div class="p-sm" style="flex:1"><div class="pf-sm" style="width:'+p+'%;background:'+GC[team.g]+'"></div></div>'
+      +'<span class="t-cnt">'+got+'/20</span></div></div>'
+      +'<span class="chev">›</span></button>';
+  }).join('');
+}
+function openGroup(g){
+  cg=g;
+  document.getElementById('g-bar').style.background=GC[g];
+  document.getElementById('g-title').textContent='GRUPO '+g;
+  document.getElementById('g-list').innerHTML=TF.filter(t=>t.g===g).map(team=>{
+    const got=team.stickers.filter(s=>owned.has(s.id)).length,p=Math.round(got/20*100);
+    return '<button class="t-row" onclick="openTeam(\''+team.id+'\',\''+team.g+'\')">'
+      +'<span class="t-flag">'+team.f+'</span>'
+      +'<div class="t-info"><div class="t-name">'+team.name+'</div>'
+      +'<div class="t-pr"><div class="p-sm" style="flex:1"><div class="pf-sm" style="width:'+p+'%;background:'+(p===100?'#4ade80':GC[g])+'"></div></div>'
+      +'<span class="t-cnt">'+got+'/20</span></div></div>'
+      +(p===100?'<span class="done">✓</span>':'')
+      +'<span class="chev">›</span></button>';
+  }).join('');
+  go('group');
+}
+function openTeam(id,g){
+  ct=id;cg=g;tf='all';
+  const team=TF.find(t=>t.id===id);
+  document.getElementById('t-bar').style.background=GC[team.g];
+  document.getElementById('t-flag').textContent=team.f;
+  document.getElementById('t-name').textContent=team.name;
+  setTF('all');renderTeam();go('team');
+}
+function setTF(v){
+  tf=v;
+  const col=GC[TF.find(t=>t.id===ct).g];
+  ['all','have','need'].forEach(x=>{
+    const b=document.getElementById('tf-'+x);
+    b.style.background=x===v?col:'';b.style.color=x===v?'#fff':'#aaa';b.style.borderColor=x===v?col:'rgba(255,255,255,0.15)';
+  });
+  renderTeam();
+}
+function renderTeam(){
+  const team=TF.find(t=>t.id===ct),col=GC[team.g];
+  const got=team.stickers.filter(s=>owned.has(s.id)).length,p=Math.round(got/20*100);
+  document.getElementById('t-sub').textContent='Grupo '+team.g+' · '+got+'/20';
+  document.getElementById('t-pf').style.width=p+'%';document.getElementById('t-pf').style.background=col;
+  document.getElementById('t-all').textContent=team.stickers.every(s=>owned.has(s.id))?'Desmarcar':'✓ Todo';
+  const shown=team.stickers.filter(s=>tf==='have'?owned.has(s.id):tf==='need'?!owned.has(s.id):true);
+  document.getElementById('t-grid').innerHTML=shown.map(s=>{
+    const have=owned.has(s.id);
+    return '<button class="st-card '+(have?'have':'')+'" data-id="'+s.id+'" data-color="'+col+'" style="border-color:'+(have?col:'rgba(255,255,255,0.1)')+'" onclick="toggle(\''+s.id+'\')">'
+      +'<span class="st-code" style="color:'+(have?col:'#777')+'">'+s.code+'</span>'
+      +'<span class="st-lbl">'+s.label+'</span>'
+      +'<span class="st-chk" style="color:'+(have?col:'#444')+'">'+(have?'✓':'+')+'</span>'
+      +'</button>';
+  }).join('');
+}
+function openSpecial(type){
+  csp=type;sf='all';
+  const isFWC=type==='FWC',col=isFWC?'#d4a000':'#e63946';
+  document.getElementById('sp-bar').style.background=col;
+  document.getElementById('sp-icon').textContent=isFWC?'⭐':'🥤';
+  document.getElementById('sp-name').textContent=isFWC?'FWC 1–19':'Coca-Cola CC 1–14';
+  setSF('all');renderSpecial();go('special');
+}
+function setSF(v){
+  sf=v;
+  const col=csp==='FWC'?'#d4a000':'#e63946';
+  ['all','have','need'].forEach(x=>{
+    const b=document.getElementById('sf-'+x);
+    b.style.background=x===v?col:'';b.style.color=x===v?'#fff':'#aaa';b.style.borderColor=x===v?col:'rgba(255,255,255,0.15)';
+  });
+  renderSpecial();
+}
+function renderSpecial(){
+  const isFWC=csp==='FWC',list=isFWC?FWC:CC,col=isFWC?'#d4a000':'#e63946';
+  const got=list.filter(s=>owned.has(s.id)).length,p=Math.round(got/list.length*100);
+  document.getElementById('sp-sub').textContent=got+'/'+list.length+' figuritas';
+  document.getElementById('sp-pf').style.width=p+'%';document.getElementById('sp-pf').style.background=col;
+  document.getElementById('sp-all').textContent=list.every(s=>owned.has(s.id))?'Desmarcar':'✓ Todo';
+  const shown=list.filter(s=>sf==='have'?owned.has(s.id):sf==='need'?!owned.has(s.id):true);
+  document.getElementById('sp-grid').innerHTML=shown.map(s=>{
+    const have=owned.has(s.id);
+    return '<button class="st-card '+(have?'have':'')+'" data-id="'+s.id+'" data-color="'+col+'" style="border-color:'+(have?col:'rgba(255,255,255,0.1)')+'" onclick="toggle(\''+s.id+'\')">'
+      +'<span class="st-code" style="color:'+(have?col:'#777')+'">'+s.code+'</span>'
+      +'<span class="st-lbl">'+s.label+'</span>'
+      +'<span class="st-chk" style="color:'+(have?col:'#444')+'">'+(have?'✓':'+')+'</span>'
+      +'</button>';
+  }).join('');
+}
+function openLogout(){document.getElementById('logout-ov').classList.add('on');}
+function closeLogout(){document.getElementById('logout-ov').classList.remove('on');}
+async function doLogout(){closeLogout();if(sb)await sb.auth.signOut();}
+</script>
+</body>
+</html>
